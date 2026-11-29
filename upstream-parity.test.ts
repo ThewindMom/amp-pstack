@@ -5,8 +5,8 @@ import { describe, expect, test } from 'bun:test'
 import { COORDINATOR_INSTRUCTIONS } from './poteto-mode'
 import port from './upstream-port.json'
 
-const PINNED_COMMIT = '9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc'
-const PINNED_VERSION = '0.15.48'
+const PINNED_COMMIT = '4d5593ed7f5d978ab643800443aad3d8c131d289'
+const PINNED_VERSION = '0.15.49'
 const PINNED_REPO = 'https://github.com/cursor/plugins'
 
 function repoFile(relative: string) {
@@ -14,7 +14,7 @@ function repoFile(relative: string) {
 }
 
 describe('upstream port provenance', () => {
-	test('records the pinned cursor/plugins pstack 0.15.48 commit', () => {
+	test('records the pinned cursor/plugins pstack 0.15.49 commit', () => {
 		expect(port.upstream.repository).toBe(PINNED_REPO)
 		expect(port.upstream.path).toBe('pstack')
 		expect(port.upstream.commit).toBe(PINNED_COMMIT)
@@ -484,6 +484,18 @@ describe('0.15.46 statechart Windows contract', () => {
 		expect(statechart).toContain('`node --disable-warning=ExperimentalWarning <loaded-skill-base>/scripts/statechart.ts`')
 		expect(await Bun.file(new URL('skills/statechart/scripts/kill.ts', import.meta.url)).exists()).toBe(true)
 		expect(await Bun.file(new URL('skills/statechart/scripts/janitor.ts', import.meta.url)).exists()).toBe(true)
+	})
+})
+
+describe('0.15.49 statechart Lean contract', () => {
+	test('runs Lean proofs from the loaded skill base and keeps the soundness rules and exit codes', async () => {
+		const statechart = await repoFile('skills/statechart/SKILL.md')
+		expect(statechart).toContain('bash <loaded-skill-base>/scripts/statechart.sh FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]')
+		expect(statechart).toContain('Every resolved binary must report `v4.34.1`')
+		expect(statechart).toContain('A view can never hide the target theorem')
+		expect(statechart).toContain('Exit `1`: audit finding')
+		expect(statechart).toContain('before writing into a checkout you do not own')
+		expect(await Bun.file(new URL('skills/statechart/scripts/lean/Extract.lean', import.meta.url)).exists()).toBe(true)
 	})
 })
 

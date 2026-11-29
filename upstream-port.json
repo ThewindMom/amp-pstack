@@ -2,11 +2,17 @@
 	"upstream": {
 		"repository": "https://github.com/cursor/plugins",
 		"path": "pstack",
-		"commit": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
-		"version": "0.15.48",
-		"tree": "https://github.com/cursor/plugins/tree/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc/pstack"
+		"commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+		"version": "0.15.49",
+		"tree": "https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack"
 	},
 	"intentionalDepartures": [
+		{
+			"id": "amp-0.15.49-lean",
+			"from": "Upstream 0.15.49 adds Lean 4 proof compilation to /statechart: FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR] writes lemmas.mmd, proof.mmd, report.md, and facts.json, and SKILL.md tells the agent to show charts as mermaid code blocks and runs <skill dir>/scripts/statechart.",
+			"to": "Amp takes the Lean scripts, tests, corpus, and render classes unchanged apart from .node.ts test names, and documents the Lean run through bash <loaded-skill-base>/scripts/statechart.sh with named-only frontmatter. Charts are still shared as attachments rather than inline Mermaid, and the Lean section adds that tactic extraction elaborates package code and that writing .lake/ into a checkout the user does not own needs authorization.",
+			"why": "Adopt Lean proof charts while keeping Amp skill paths, the no-inline-Mermaid rule, and explicit trust and shared-write boundaries."
+		},
 		{
 			"id": "amp-0.15.48-reframe",
 			"from": "Upstream 0.15.47 and 0.15.48 add the /reframe skill, which teaches ranked expert terms with checked links, borrows terms from neighboring fields, lists the problems a vague description could be, and rewrites the description; README, poteto-help and the poteto-mode guide list it.",

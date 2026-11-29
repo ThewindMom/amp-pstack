@@ -74,7 +74,7 @@ A counterexample in model terms may not help the PM or designer who owns the beh
 Use pstack:statechart. Show what the user sees when they edit a note offline.
 ```
 
-[`pstack:statechart`](../../skills/statechart/SKILL.md) generates charts from a TLA+ model. The reader's rules, such as "you never see Synced while offline", become invariants. Each broken rule gets its shortest path in the reader's words. Chart states distinguish definite failures from labels that include both failing and passing model states. Before handing off, the agent reproduces each bug path against real code. A model result alone is not proof of product behavior.
+[`pstack:statechart`](../../skills/statechart/SKILL.md) generates charts from a TLA+ model. The reader's rules, such as "you never see Synced while offline", become invariants. Each broken rule gets its shortest path in the reader's words. Chart states distinguish definite failures from labels that include both failing and passing model states. Before handing off, the agent reproduces each bug path against real code. A model result alone is not proof of product behavior. The skill also compiles a Lean 4 proof into a lemma dependency flowchart and proof tree, flagging unproven gaps, failing steps, native code, and custom axioms.
 
 Run the Bash entrypoint with `SPEC.tla [--config FILE] [--view FILE] [--out DIR]`. The old `from-chart`, `from-spec`, `--fixed`, `--against`, and `--png` interface is removed. Write the model directly and use separate runs for comparisons. The view module supplies labels, groups, and parallel regions; inspect it first because it executes code.
 
