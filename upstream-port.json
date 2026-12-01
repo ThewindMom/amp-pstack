@@ -2,11 +2,17 @@
 	"upstream": {
 		"repository": "https://github.com/cursor/plugins",
 		"path": "pstack",
-		"commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-		"version": "0.15.49",
-		"tree": "https://github.com/cursor/plugins/tree/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack"
+		"commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+		"version": "0.15.50",
+		"tree": "https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack"
 	},
 	"intentionalDepartures": [
+		{
+			"id": "amp-0.15.50-statechart-prose",
+			"from": "Upstream 0.15.50 tightens statechart SKILL.md and render.md wording, lists the allowed group colors, tells Lean runs on a Lake package to copy it into a temporary folder first, adds the Open goal outcome, and puts the render style block first inside the root svg element.",
+			"to": "Amp takes the new wording and keeps its named-only frontmatter, bash <loaded-skill-base>/scripts/statechart.sh launcher with Bun and node Windows commands, removed-command note, trusted TLC/Java and Lean install notes, shared-write authorization, code-tied spec paragraph, attachment-based chart sharing, and replay-against-real-code hand-off rules.",
+			"why": "Follow the clearer upstream prose without dropping Amp skill paths, sharing rules, or trust and authorization boundaries."
+		},
 		{
 			"id": "amp-0.15.49-lean",
 			"from": "Upstream 0.15.49 adds Lean 4 proof compilation to /statechart: FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR] writes lemmas.mmd, proof.mmd, report.md, and facts.json, and SKILL.md tells the agent to show charts as mermaid code blocks and runs <skill dir>/scripts/statechart.",

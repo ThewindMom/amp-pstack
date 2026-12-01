@@ -5,8 +5,8 @@ import { describe, expect, test } from 'bun:test'
 import { COORDINATOR_INSTRUCTIONS } from './poteto-mode'
 import port from './upstream-port.json'
 
-const PINNED_COMMIT = '4d5593ed7f5d978ab643800443aad3d8c131d289'
-const PINNED_VERSION = '0.15.49'
+const PINNED_COMMIT = 'eb55343ae3a4756eb49fee9367d1e870992414b4'
+const PINNED_VERSION = '0.15.50'
 const PINNED_REPO = 'https://github.com/cursor/plugins'
 
 function repoFile(relative: string) {
@@ -14,7 +14,7 @@ function repoFile(relative: string) {
 }
 
 describe('upstream port provenance', () => {
-	test('records the pinned cursor/plugins pstack 0.15.49 commit', () => {
+	test('records the pinned cursor/plugins pstack 0.15.50 commit', () => {
 		expect(port.upstream.repository).toBe(PINNED_REPO)
 		expect(port.upstream.path).toBe('pstack')
 		expect(port.upstream.commit).toBe(PINNED_COMMIT)
@@ -433,13 +433,13 @@ describe('0.15.35 statechart and catch-up contracts', () => {
 		const statechart = await repoFile('skills/statechart/SKILL.md')
 		expect(statechart).toContain('bash <loaded-skill-base>/scripts/statechart.sh SPEC.tla')
 		expect(statechart).toContain('Inspect view modules before running them; they execute code.')
-		expect(statechart).toContain('output directory must be new or empty')
+		expect(statechart).toContain('output directory must be new or empty in both modes')
 		expect(statechart).toContain('When the model describes code, replay each bug path against the real code')
 		expect(statechart).toContain('If a bug does not reproduce, assume the model is wrong')
 		expect(statechart).toContain('Tie each variable, action, and guard to the code it models, with file and line references.')
 		expect(statechart).toContain('For a design with no code yet, the TLC trace is the evidence')
-		expect(statechart).toContain('A rule that is not checked can hold or break.')
-		expect(statechart).toContain('budget of 500 states')
+		expect(statechart).toContain('Those rules may hold or break.')
+		expect(statechart).toContain('chart budget is 500 states')
 		expect(statechart).toContain('unless the user explicitly requests Mermaid syntax')
 		expect(statechart).toContain('`--png` commands are no longer supported')
 	})
@@ -493,7 +493,7 @@ describe('0.15.49 statechart Lean contract', () => {
 		expect(statechart).toContain('bash <loaded-skill-base>/scripts/statechart.sh FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]')
 		expect(statechart).toContain('Every resolved binary must report `v4.34.1`')
 		expect(statechart).toContain('A view can never hide the target theorem')
-		expect(statechart).toContain('Exit `1`: audit finding')
+		expect(statechart).toContain('Exit `1` means an audit finding')
 		expect(statechart).toContain('before writing into a checkout you do not own')
 		expect(await Bun.file(new URL('skills/statechart/scripts/lean/Extract.lean', import.meta.url)).exists()).toBe(true)
 	})
