@@ -82,6 +82,7 @@ The default is `pstack:poteto-mode`, which runs most others when needed. Name a 
 | Turn working habits into a personal mode | [`pstack:automate-me`](../automate-me/SKILL.md) |
 | Turn session lessons into approved skill edits | [`pstack:reflect`](../reflect/SKILL.md) |
 | Prevent repeated mistakes in this repo | [`pstack:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`pstack:no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake an Amp thread | [`pstack:make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `pstack:poteto-help` |
 
@@ -94,6 +95,7 @@ Close calls:
 - `interrogate` keeps only failures proven by a run, with no automatic fixes; `blast-radius` proves the safety fact outside the diff.
 - `recall` spans recent threads; `ketchup` catches up within this thread; Session pickup resumes one specific branch or thread.
 - `figure-it-out` designs one rigorous run; Autonomous run drives one task to its finish condition.
+- `correct` starts from recurring agent mistakes and encodes fixes; `no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Pstack has no `orchestrate` or planning skill. Multi-phase plan is a poteto-mode playbook. Amp's `building-skills` and `building-schedules` are separate skills, not pstack workflows. Cursor's `deslop`, `control-cli`, and `control-ui` belong to `cursor-team-kit`, not this plugin.
 

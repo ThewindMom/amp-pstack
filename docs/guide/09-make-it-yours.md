@@ -40,6 +40,16 @@ Load pstack:correct. Agents keep making the same mistakes here. Make them imposs
 
 Human review is not enforcement. Run it with no argument to discover classes from history, or name the repeated mistake. Pair it with `pstack:architect` when the durable fix is a new boundary. `pstack:reflect` improves skills from one session; `pstack:correct` changes the repository so a recurring class cannot return.
 
+## Prune agent-facing prose with `pstack:no-prose`
+
+```text
+Use pstack:no-prose.
+```
+
+[`pstack:no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope, such as `AGENTS.md`, `CLAUDE.md`, `.agents/skills/**`, and architecture docs. It encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
+
+`pstack:correct` starts from recurring agent mistakes and encodes fixes. `pstack:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+
 ## Author a focused skill
 
 When you already know the workflow you want to capture:

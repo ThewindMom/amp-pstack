@@ -5,8 +5,8 @@ import { describe, expect, test } from 'bun:test'
 import { COORDINATOR_INSTRUCTIONS } from './poteto-mode'
 import port from './upstream-port.json'
 
-const PINNED_COMMIT = 'eb55343ae3a4756eb49fee9367d1e870992414b4'
-const PINNED_VERSION = '0.15.50'
+const PINNED_COMMIT = 'aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb'
+const PINNED_VERSION = '0.15.51'
 const PINNED_REPO = 'https://github.com/cursor/plugins'
 
 function repoFile(relative: string) {
@@ -14,7 +14,7 @@ function repoFile(relative: string) {
 }
 
 describe('upstream port provenance', () => {
-	test('records the pinned cursor/plugins pstack 0.15.50 commit', () => {
+	test('records the pinned cursor/plugins pstack 0.15.51 commit', () => {
 		expect(port.upstream.repository).toBe(PINNED_REPO)
 		expect(port.upstream.path).toBe('pstack')
 		expect(port.upstream.commit).toBe(PINNED_COMMIT)
@@ -228,7 +228,7 @@ describe('intentional Amp departures', () => {
 		const setup = frontmatters.find(({ file }) => file === 'skills/setup-pstack/SKILL.md')
 		const routed = frontmatters.filter(({ file }) => file !== 'skills/setup-pstack/SKILL.md')
 
-		expect(routed).toHaveLength(58)
+		expect(routed).toHaveLength(59)
 		for (const { frontmatter } of routed) {
 			expect(frontmatter).toMatch(/description:(?: ["']| >-\n\s+)Only use when named/)
 		}
@@ -496,6 +496,25 @@ describe('0.15.49 statechart Lean contract', () => {
 		expect(statechart).toContain('Exit `1` means an audit finding')
 		expect(statechart).toContain('before writing into a checkout you do not own')
 		expect(await Bun.file(new URL('skills/statechart/scripts/lean/Extract.lean', import.meta.url)).exists()).toBe(true)
+	})
+})
+
+describe('0.15.51 no-prose and eval contract', () => {
+	test('no-prose encodes before ablating, uses Amp guidance paths, and eval preregisters controls', async () => {
+		const noProse = await repoFile('skills/no-prose/SKILL.md')
+		expect(noProse).toContain('Only use when named.')
+		expect(noProse).not.toContain('disable-model-invocation')
+		expect(noProse).toContain('Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.')
+		expect(noProse).toContain('Never delete an operational, runtime, or security rule based on a speculative sketch')
+		expect(noProse).toContain('Pre-register the prune rule before running any arm.')
+		expect(noProse).toContain('`.agents/skills/**`')
+		expect(noProse).toContain('need the user\'s authorization')
+		const evalPlaybook = await repoFile('skills/poteto-mode/playbooks/eval.md')
+		expect(evalPlaybook).toContain('**Frame and preregister.**')
+		expect(evalPlaybook).toContain('swap A/B order across two passes')
+		expect(evalPlaybook).toContain('report intention-to-treat totals')
+		expect(evalPlaybook).toContain('with `read_thread`')
+		expect(evalPlaybook).not.toContain('claude-opus-5-5-medium-fast')
 	})
 })
 

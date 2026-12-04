@@ -2,11 +2,17 @@
 	"upstream": {
 		"repository": "https://github.com/cursor/plugins",
 		"path": "pstack",
-		"commit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-		"version": "0.15.50",
-		"tree": "https://github.com/cursor/plugins/tree/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack"
+		"commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+		"version": "0.15.51",
+		"tree": "https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack"
 	},
 	"intentionalDepartures": [
+		{
+			"id": "amp-0.15.51-no-prose",
+			"from": "Upstream 0.15.51 adds the /no-prose skill, which audits agent-facing markdown under AGENTS.md, CLAUDE.md, .cursor/rules and .cursor/skills, encodes enforceable claims as checks, and prunes surviving prose by a 3-arm blinded ablation; it adds preregistration, control arms, k-trial, order-swap, deterministic-first grading and intention-to-treat controls to the Eval playbook, and lists /no-prose and a /reframe recipe in README, poteto-help, recipes and the make-it-yours guide.",
+			"to": "Amp registers no-prose as the 60th skill, invoked as pstack:no-prose with Only use when named frontmatter. Its inventory names AGENTS.md, CLAUDE.md, .agents/skills and subdirectory AGENTS.md files instead of Cursor paths, replicates run in Amp child threads audited with read_thread, the judge comes from another model family, and commits, pushes and shared skill or plugin repository edits need authorization. The Eval playbook takes the new controls and keeps read_thread transcripts, the cheapest configured role for dispatch-only agents, and a different-family judge.",
+			"why": "Adopt the new skill and eval controls with Amp skill names, guidance paths, transcript tools, and permission boundaries."
+		},
 		{
 			"id": "amp-0.15.50-statechart-prose",
 			"from": "Upstream 0.15.50 tightens statechart SKILL.md and render.md wording, lists the allowed group colors, tells Lean runs on a Lake package to copy it into a temporary folder first, adds the Open goal outcome, and puts the render style block first inside the root svg element.",
